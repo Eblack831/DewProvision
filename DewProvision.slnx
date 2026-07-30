@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DewProvision.API/DewProvision.API.csproj" />
+    <Project Path="src/DewProvision.Application/DewProvision.Application.csproj" />
+    <Project Path="src/DewProvision.Domain/DewProvision.Domain.csproj" />
+    <Project Path="src/DewProvision.Infrastructure/DewProvision.Infrastructure.csproj" />
+    <Project Path="src/DewProvision.Portal/DewProvision.Portal.csproj" />
+    <Project Path="src/DewProvision.ProvisioningEngine/DewProvision.ProvisioningEngine.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DewProvision.IntegrationTests/DewProvision.IntegrationTests.csproj" />
+    <Project Path="tests/DewProvision.UnitTests/DewProvision.UnitTests.csproj" />
+  </Folder>
+</Solution>
