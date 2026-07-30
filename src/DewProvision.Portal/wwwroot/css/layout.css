@@ -1,0 +1,5 @@
+.shell{display:flex;min-height:100vh}
+.sidebar{width:280px;background:#1C2734;color:#fff;padding:24px}
+.sidebar a{display:block;color:#fff;text-decoration:none;padding:8px 0}
+.content{flex:1}
+.topbar{background:#fff;padding:18px;border-bottom:1px solid #ddd}
