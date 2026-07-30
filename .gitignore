@@ -22,3 +22,29 @@ Thumbs.db
 
 # NuGet
 packages/
+
+
+# Local deployment scripts
+Sprint-*.ps1
+
+# Generated sprint packages
+Sprints/
+
+# Local backups
+.backups/
+
+# Build artifacts
+bin/
+obj/
+
+# Visual Studio
+.vs/
+
+# Rider
+.idea/
+
+# VS Code
+.vscode/
+
+# User Secrets
+secrets.json
