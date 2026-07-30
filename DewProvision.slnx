@@ -6,6 +6,7 @@
     <Project Path="src/DewProvision.Infrastructure/DewProvision.Infrastructure.csproj" />
     <Project Path="src/DewProvision.Portal/DewProvision.Portal.csproj" />
     <Project Path="src/DewProvision.ProvisioningEngine/DewProvision.ProvisioningEngine.csproj" />
+    <Project Path="src/DewProvision.Shared/DewProvision.Shared.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/DewProvision.IntegrationTests/DewProvision.IntegrationTests.csproj" />

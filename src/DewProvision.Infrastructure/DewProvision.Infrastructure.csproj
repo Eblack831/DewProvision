@@ -3,6 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="..\DewProvision.Domain\DewProvision.Domain.csproj" />
     <ProjectReference Include="..\DewProvision.Application\DewProvision.Application.csproj" />
+    <ProjectReference Include="..\DewProvision.Shared\DewProvision.Shared.csproj" />
   </ItemGroup>
 
   <ItemGroup>
