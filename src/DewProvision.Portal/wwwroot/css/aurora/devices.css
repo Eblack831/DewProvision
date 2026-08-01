@@ -1,0 +1,33 @@
+﻿.device-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.device-card{
+    padding:18px;
+    border-radius:16px;
+    border:1px solid var(--border);
+    background:var(--surface);
+}
+
+.device-status{
+    display:inline-flex;
+    padding:6px 12px;
+    border-radius:18px;
+    font-size:.85rem;
+}
+
+.device-compliant{
+    border:1px solid var(--border);
+}
+
+.device-noncompliant{
+    border:1px solid var(--border);
+}
+
+.device-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}

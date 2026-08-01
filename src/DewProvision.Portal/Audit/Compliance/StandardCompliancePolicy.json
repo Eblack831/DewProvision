@@ -1,0 +1,13 @@
+﻿{
+  "name": "StandardCompliancePolicy",
+  "enabled": true,
+  "checks": [
+    "ProvisioningAudit",
+    "ApprovalAudit",
+    "AutomationAudit"
+  ],
+  "actions": [
+    "RecordFinding",
+    "CreateReview"
+  ]
+}

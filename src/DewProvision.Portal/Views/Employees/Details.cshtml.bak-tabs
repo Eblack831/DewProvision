@@ -1,0 +1,135 @@
+﻿@model DewProvision.Portal.Services.EmployeeDetailsViewModel
+
+@{
+    ViewData["Title"] = Model.User.DisplayName;
+}
+
+<div class="container-fluid">
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-start">
+
+                <div>
+                    <h2 class="mb-1">@Model.User.DisplayName</h2>
+
+                    <div class="text-muted">
+                        @Model.User.JobTitle
+                    </div>
+
+                    <div class="text-muted">
+                        @Model.User.Department
+                    </div>
+
+                </div>
+
+                <div>
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Back
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <ul class="nav nav-tabs mb-4">
+
+        <li class="nav-item">
+            <button class="nav-link active"
+                    data-bs-toggle="tab"
+                    data-bs-target="#overview">
+                Overview
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button class="nav-link"
+                    data-bs-toggle="tab"
+                    data-bs-target="#organization">
+                Organization
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button class="nav-link"
+                    data-bs-toggle="tab"
+                    data-bs-target="#groups">
+                Groups
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button class="nav-link"
+                    data-bs-toggle="tab"
+                    data-bs-target="#licenses">
+                Licenses
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button class="nav-link"
+                    data-bs-toggle="tab"
+                    data-bs-target="#devices">
+                Devices
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button class="nav-link disabled">
+                Authentication
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button class="nav-link disabled">
+                Roles
+            </button>
+        </li>
+
+    </ul>
+
+    <div class="tab-content">
+
+        <div class="tab-pane fade show active"
+             id="overview">
+
+            <partial name="Partials/_Overview"
+                     model="Model" />
+
+        </div>
+
+        <div class="tab-pane fade"
+             id="organization">
+
+            <partial name="Partials/_Organization"
+                     model="Model" />
+
+        </div>
+
+        <div class="tab-pane fade"
+             id="groups">
+
+            <partial name="Partials/_Groups"
+                     model="Model" />
+
+        </div>
+
+    </div>
+
+</div>
+
+<partial name="Partials/_Licenses" />
+
+
+<partial name="Partials/_Devices" />
+
+
+<partial name="Partials/_ActivityTimeline" />
+
+

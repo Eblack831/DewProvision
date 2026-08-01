@@ -1,0 +1,9 @@
+﻿{
+  "name": "NotificationService",
+  "type": "Service",
+  "status": "Configured",
+  "capabilities": [
+    "Email",
+    "WorkflowAlerts"
+  ]
+}

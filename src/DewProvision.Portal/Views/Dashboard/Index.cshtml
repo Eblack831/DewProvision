@@ -1,17 +1,90 @@
 ﻿@{
- ViewData["Title"]="Dashboard";
+    ViewData["Title"] = "Dashboard";
 }
-<div class="container-fluid p-4">
-<h1>DewProvision Dashboard</h1>
-<div class="row">
- <div class="col-md-3"><div class="card p-3"><h5>Employees</h5><h2>0</h2></div></div>
- <div class="col-md-3"><div class="card p-3"><h5>Provisioning Jobs</h5><h2>0</h2></div></div>
- <div class="col-md-3"><div class="card p-3"><h5>Licenses</h5><h2>0</h2></div></div>
- <div class="col-md-3"><div class="card p-3"><h5>Pending Tasks</h5><h2>0</h2></div></div>
+
+<div class="aurora-content">
+
+    <section class="dashboard-header">
+        <h1>Dashboard</h1>
+        <p>Enterprise Identity Lifecycle Management</p>
+    </section>
+
+    <section class="dashboard-kpis">
+        <div class="card glass"><h5>Total Employees</h5><h2 id="kpiEmployees">--</h2><small>Directory Users</small></div>
+        <div class="card glass"><h5>Active Accounts</h5><h2 id="kpiUsers">--</h2><small>Enabled Users</small></div>
+        <div class="card glass"><h5>License Usage</h5><h2 id="kpiLicenses">--</h2><small>Assigned Licenses</small></div>
+        <div class="card glass"><h5>Pending Jobs</h5><h2 id="kpiJobs">--</h2><small>Provisioning Queue</small></div>
+        <div class="card glass"><h5>Managed Devices</h5><h2 id="kpiDevices">--</h2><small>Entra / Intune</small></div>
+        <div class="card glass"><h5>Failed Tasks</h5><h2 id="kpiFailures">0</h2><small>Last 24 Hours</small></div>
+    </section>
+
+    <section class="dashboard-main">
+        <div class="card">
+            <h3>Recent Activity</h3>
+            <p>Activity feed placeholder.</p>
+        </div>
+        <div class="card">
+            <h3>Directory Health</h3>
+            <p>Live Microsoft Graph data will populate here.</p>
+        </div>
+    </section>
+
 </div>
 
-<div class="card mt-4 p-4">
-<h3>Recent Activity</h3>
-<p>No activity available.</p>
-</div>
-</div>
+
+
+<section class="dashboard-charts">
+
+    <div class="card glass">
+        <h3>Provisioning Activity</h3>
+        <canvas id="provisioningChart" height="260"></canvas>
+    </div>
+
+    <div class="card glass">
+        <h3>License Allocation</h3>
+        <canvas id="licenseChart" height="260"></canvas>
+    </div>
+
+    <div class="card glass">
+        <h3>Directory Growth</h3>
+        <canvas id="directoryChart" height="260"></canvas>
+    </div>
+
+    <div class="card glass">
+        <h3>Device Compliance</h3>
+        <canvas id="complianceChart" height="260"></canvas>
+    </div>
+
+</section>
+
+
+
+<section class="dashboard-actions">
+
+    <div class="card glass">
+
+        <h3>Quick Actions</h3>
+
+        <div class="action-grid">
+
+            <button class="btn btn-primary">âž• New Employee</button>
+
+            <button class="btn btn-secondary">ðŸ”„ Run Provisioning</button>
+
+            <button class="btn btn-secondary">â˜ Sync Microsoft Graph</button>
+
+            <button class="btn btn-secondary">ðŸ”‘ Assign Licenses</button>
+
+            <button class="btn btn-secondary">ðŸ’» Manage Devices</button>
+
+            <button class="btn btn-secondary">ðŸ“Š Open Reports</button>
+
+            <button class="btn btn-secondary">ðŸ§¾ Audit Logs</button>
+
+            <button class="btn btn-secondary">âš™ Administration</button>
+
+        </div>
+
+    </div>
+
+</section>

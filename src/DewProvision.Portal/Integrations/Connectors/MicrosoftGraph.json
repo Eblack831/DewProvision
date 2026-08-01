@@ -1,0 +1,11 @@
+﻿{
+  "name": "MicrosoftGraph",
+  "type": "API",
+  "status": "Configured",
+  "capabilities": [
+    "Users",
+    "Groups",
+    "Licenses",
+    "Devices"
+  ]
+}

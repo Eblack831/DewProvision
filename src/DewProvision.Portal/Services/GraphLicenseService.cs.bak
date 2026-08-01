@@ -1,0 +1,62 @@
+﻿using Microsoft.Graph;
+
+namespace DewProvision.Portal.Services;
+
+public sealed class GraphLicenseService : IGraphLicenseService
+{
+    private readonly GraphServiceClient _graphClient;
+
+    public GraphLicenseService(GraphServiceClient graphClient)
+    {
+        _graphClient = graphClient;
+    }
+
+    public async Task<IReadOnlyList<GraphLicenseModel>> GetLicensesAsync()
+    {
+        var results = new List<GraphLicenseModel>();
+
+        var response = await _graphClient.SubscribedSkus.GetAsync();
+
+        if (response?.Value is null)
+            return results;
+
+        foreach (var sku in response.Value)
+        {
+            results.Add(new GraphLicenseModel
+            {
+                SkuId = sku.SkuId?.ToString() ?? string.Empty,
+                SkuPartNumber = sku.SkuPartNumber ?? string.Empty,
+                DisplayName = sku.SkuPartNumber ?? "Unknown License",
+                ServicePlans = []
+            });
+        }
+
+        return results.OrderBy(x => x.DisplayName).ToList();
+    }
+
+    public async Task<IReadOnlyList<GraphLicenseModel>> GetUserLicensesAsync(string userId)
+    {
+        var results = new List<GraphLicenseModel>();
+
+        var user = await _graphClient.Users[userId].GetAsync(config =>
+        {
+            config.QueryParameters.Select = ["assignedLicenses"];
+        });
+
+        if (user?.AssignedLicenses is null)
+            return results;
+
+        foreach (var license in user.AssignedLicenses)
+        {
+            results.Add(new GraphLicenseModel
+            {
+                SkuId = license.SkuId?.ToString() ?? string.Empty,
+                SkuPartNumber = license.SkuId?.ToString() ?? string.Empty,
+                DisplayName = license.SkuId?.ToString() ?? "Unknown License",
+                ServicePlans = []
+            });
+        }
+
+        return results;
+    }
+}

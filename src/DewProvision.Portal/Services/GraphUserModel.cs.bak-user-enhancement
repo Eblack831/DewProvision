@@ -1,0 +1,26 @@
+namespace DewProvision.Portal.Services;
+
+public sealed class GraphUserModel
+{
+    public string Id { get; set; } = string.Empty;
+
+    public string DisplayName { get; set; } = string.Empty;
+
+    public string Email { get; set; } = string.Empty;
+
+    public string UserPrincipalName { get; set; } = string.Empty;
+
+    public string Department { get; set; } = string.Empty;
+
+    public string JobTitle { get; set; } = string.Empty;
+
+    public string OfficeLocation { get; set; } = string.Empty;
+
+    public string? ManagerId { get; set; }
+
+    public string? ManagerName { get; set; }
+
+    public string? ManagerEmail { get; set; }
+
+    public List<GraphGroupModel> Groups { get; set; } = [];
+}

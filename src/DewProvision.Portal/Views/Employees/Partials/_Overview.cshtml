@@ -1,0 +1,160 @@
+﻿@model DewProvision.Portal.Services.EmployeeDetailsViewModel
+
+
+<div class="profile-card glass">
+
+    <h3>Identity</h3>
+
+    <div class="profile-grid">
+
+        <div>
+            <label>Name</label>
+            <strong>@Model.User.DisplayName</strong>
+        </div>
+
+
+        <div>
+            <label>Employee ID</label>
+            <strong>@Model.User.EmployeeId</strong>
+        </div>
+
+
+        <div>
+            <label>Email</label>
+            <strong>@Model.User.Email</strong>
+        </div>
+
+
+        <div>
+            <label>Username</label>
+            <strong>@Model.User.UserPrincipalName</strong>
+        </div>
+
+
+        <div>
+            <label>Account Status</label>
+
+            @if(Model.User.AccountEnabled)
+            {
+                <strong>Enabled</strong>
+            }
+            else
+            {
+                <strong>Disabled</strong>
+            }
+
+        </div>
+
+
+        <div>
+            <label>User Type</label>
+            <strong>@Model.User.UserType</strong>
+        </div>
+
+
+        <div>
+            <label>Created</label>
+            <strong>@Model.User.CreatedDateTime</strong>
+        </div>
+
+
+        <div>
+            <label>Last Sign-In</label>
+            <strong>@Model.User.LastSignInDateTime</strong>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div class="profile-card glass">
+
+    <h3>Organization</h3>
+
+    <div class="profile-grid">
+
+
+        <div>
+            <label>Job Title</label>
+            <strong>@Model.User.JobTitle</strong>
+        </div>
+
+
+        <div>
+            <label>Department</label>
+            <strong>@Model.User.Department</strong>
+        </div>
+
+
+        <div>
+            <label>Company</label>
+            <strong>@Model.User.CompanyName</strong>
+        </div>
+
+
+        <div>
+            <label>Office</label>
+            <strong>@Model.User.OfficeLocation</strong>
+        </div>
+
+
+        <div>
+            <label>Manager</label>
+            <strong>@Model.User.ManagerName</strong>
+        </div>
+
+
+        <div>
+            <label>Manager Email</label>
+            <strong>@Model.User.ManagerEmail</strong>
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<div class="profile-card glass">
+
+    <h3>Contact & Location</h3>
+
+    <div class="profile-grid">
+
+
+        <div>
+            <label>Mobile Phone</label>
+            <strong>@Model.User.MobilePhone</strong>
+        </div>
+
+
+        <div>
+            <label>Business Phone</label>
+            <strong>@Model.User.BusinessPhones</strong>
+        </div>
+
+
+        <div>
+            <label>City</label>
+            <strong>@Model.User.City</strong>
+        </div>
+
+
+        <div>
+            <label>State</label>
+            <strong>@Model.User.State</strong>
+        </div>
+
+
+        <div>
+            <label>Country</label>
+            <strong>@Model.User.Country</strong>
+        </div>
+
+
+    </div>
+
+</div>

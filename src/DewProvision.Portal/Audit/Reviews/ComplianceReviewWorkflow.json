@@ -1,0 +1,8 @@
+﻿{
+  "name": "ComplianceReviewWorkflow",
+  "steps": [
+    "GenerateFindings",
+    "AssignReviewer",
+    "RecordDecision"
+  ]
+}

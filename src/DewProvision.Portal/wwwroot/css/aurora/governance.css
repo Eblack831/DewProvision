@@ -1,0 +1,36 @@
+﻿.governance-workspace{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.governance-card{
+    padding:24px;
+    border-radius:18px;
+    border:1px solid var(--border);
+    background:var(--surface);
+}
+
+.request-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.request-item{
+    padding:14px;
+    border-radius:14px;
+    border:1px solid var(--border);
+}
+
+.approval-status{
+    display:inline-flex;
+    padding:8px 14px;
+    border-radius:20px;
+}
+
+.governance-history{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}

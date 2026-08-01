@@ -1,0 +1,10 @@
+﻿{
+  "name": "SoftwareRequest",
+  "workflow": [
+    "SubmitRequest",
+    "ApprovalRequired",
+    "ProvisionResource",
+    "NotifyUser"
+  ],
+  "enabled": true
+}

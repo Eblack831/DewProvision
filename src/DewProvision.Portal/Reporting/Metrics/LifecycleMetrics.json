@@ -1,0 +1,8 @@
+﻿{
+  "name": "UserLifecycleMetrics",
+  "metrics": [
+    "NewUsers",
+    "ProvisionedUsers",
+    "ActiveUsers"
+  ]
+}

@@ -1,0 +1,64 @@
+﻿@model DewProvision.Portal.Services.EmployeeDetailsViewModel
+
+<div class="device-card glass">
+
+    <h3>Assigned Devices</h3>
+
+    @if(Model.Devices != null && Model.Devices.Count > 0)
+    {
+        <table class="table">
+
+            <thead>
+                <tr>
+                    <th>Device</th>
+                    <th>Operating System</th>
+                    <th>Model</th>
+                    <th>Compliance</th>
+                    <th>Last Check-In</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            @foreach(var device in Model.Devices)
+            {
+                <tr>
+
+                    <td>
+                        <strong>@device.DisplayName</strong>
+                        <br />
+                        <small>@device.SerialNumber</small>
+                    </td>
+
+                    <td>
+                        @device.OperatingSystem
+                        <br />
+                        <small>@device.OSVersion</small>
+                    </td>
+
+                    <td>
+                        @device.Manufacturer
+                        @device.Model
+                    </td>
+
+                    <td>
+                        @device.ComplianceState
+                    </td>
+
+                    <td>
+                        @device.LastCheckIn
+                    </td>
+
+                </tr>
+            }
+
+            </tbody>
+
+        </table>
+    }
+    else
+    {
+        <p>No managed devices found.</p>
+    }
+
+</div>

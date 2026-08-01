@@ -1,0 +1,8 @@
+﻿:root{
+ --primary:#4f8cff;
+ --background:#0b1220;
+ --surface:#162235;
+ --text:#ffffff;
+ --border:rgba(255,255,255,.12);
+ --glass:rgba(255,255,255,.08);
+}

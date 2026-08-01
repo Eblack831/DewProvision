@@ -1,0 +1,24 @@
+﻿<div class="profile-card glass">
+
+    <div class="profile-card-header">
+        <h3>Devices</h3>
+        <span class="badge">
+            0
+        </span>
+    </div>
+
+    <div class="device-list">
+
+        <div class="device-card">
+
+            <strong>No device inventory available</strong>
+
+            <p>
+                Device information will be populated from Microsoft Graph and Intune.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>

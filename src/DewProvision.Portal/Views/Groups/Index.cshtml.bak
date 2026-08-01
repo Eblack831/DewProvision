@@ -1,0 +1,10 @@
+﻿@{
+    ViewData["Title"] = "Groups";
+}
+
+<h2>Groups</h2>
+
+<div class="card glass">
+    <h3>Group Management</h3>
+    <p>Group management functionality will appear here.</p>
+</div>

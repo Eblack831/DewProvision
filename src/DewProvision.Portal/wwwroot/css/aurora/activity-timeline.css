@@ -1,0 +1,32 @@
+﻿.activity-timeline{
+    position:relative;
+}
+
+.timeline{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.timeline-event{
+    display:flex;
+    gap:16px;
+    position:relative;
+}
+
+.timeline-marker{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    border:2px solid var(--border);
+    margin-top:6px;
+    flex-shrink:0;
+}
+
+.timeline-content{
+    padding:16px;
+    border-radius:14px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    flex:1;
+}

@@ -1,0 +1,93 @@
+﻿using DewProvision.Portal.Models;
+using DewProvision.Portal.Services;
+using Microsoft.AspNetCore.Mvc;
+
+namespace DewProvision.Portal.Controllers;
+
+public sealed class OnboardingController : Controller
+{
+    private readonly OnboardingRequestStore _store;
+    private readonly ProvisioningRuleService _rules;
+
+
+    public OnboardingController(
+        OnboardingRequestStore store,
+        ProvisioningRuleService rules)
+    {
+        _store = store;
+        _rules = rules;
+    }
+
+
+
+    [HttpGet]
+    public IActionResult Create()
+    {
+        return View(new OnboardingRequest());
+    }
+
+
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Create(OnboardingRequest request)
+    {
+        Console.WriteLine("===== ONBOARDING POST RECEIVED =====");
+
+        Console.WriteLine($"Name: {request.FirstName} {request.LastName}");
+        Console.WriteLine($"Department: {request.Department}");
+        Console.WriteLine($"Job Title: {request.JobTitle}");
+        Console.WriteLine($"Hardware Required: {request.HardwareRequired}");
+        Console.WriteLine($"Hardware Type: {request.HardwareType}");
+        Console.WriteLine($"KnowBe4: {request.KnowBe4Required}");
+        Console.WriteLine($"Admin Rights: {request.AdminRightsRequested}");
+
+
+        if(!ModelState.IsValid)
+        {
+            Console.WriteLine("===== MODEL STATE INVALID =====");
+
+            foreach(var error in ModelState.Values.SelectMany(v => v.Errors))
+            {
+                Console.WriteLine(error.ErrorMessage);
+            }
+
+            return View(request);
+        }
+
+
+        request.Status = OnboardingStatus.Submitted;
+
+
+        _rules.GenerateTasks(request);
+
+        _store.Add(request);
+
+
+        Console.WriteLine($"Created Request: {request.Id}");
+
+
+        return RedirectToAction(
+            nameof(Details),
+            new { id = request.Id });
+    }
+
+
+
+    [HttpGet]
+    public IActionResult Details(Guid id)
+    {
+        var request = _store.Get(id);
+
+
+        if(request is null)
+        {
+            return NotFound();
+        }
+
+
+        return View(request);
+    }
+}
+
+

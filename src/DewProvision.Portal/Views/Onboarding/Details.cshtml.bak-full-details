@@ -1,0 +1,86 @@
+﻿@model DewProvision.Portal.Models.OnboardingRequest
+
+@{
+    ViewData["Title"] = "Onboarding Request";
+}
+
+
+<div class="profile-card glass">
+
+<h2>Onboarding Request</h2>
+
+
+<p>
+<strong>Status:</strong>
+@Model.Status
+</p>
+
+
+<h3>Employee</h3>
+
+<p>
+@Model.FirstName @Model.LastName
+</p>
+
+<p>
+@Model.Department
+</p>
+
+<p>
+@Model.JobTitle
+</p>
+
+
+
+<h3>Generated Tasks</h3>
+
+@if(Model.Tasks.Count == 0)
+{
+    <p>
+        No provisioning tasks generated yet.
+    </p>
+}
+else
+{
+    <table class="table">
+
+        <thead>
+            <tr>
+                <th>Task</th>
+                <th>Assigned Team</th>
+                <th>Automation</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+
+        <tbody>
+
+        @foreach(var task in Model.Tasks)
+        {
+            <tr>
+                <td>
+                    @task.TaskName
+                </td>
+
+                <td>
+                    @task.AssignedTeam
+                </td>
+
+                <td>
+                    @task.AutomationType
+                </td>
+
+                <td>
+                    @task.Status
+                </td>
+            </tr>
+        }
+
+        </tbody>
+
+    </table>
+}
+
+</div>
+

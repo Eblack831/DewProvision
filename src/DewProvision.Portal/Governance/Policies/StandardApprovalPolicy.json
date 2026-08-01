@@ -1,0 +1,19 @@
+﻿{
+  "name": "Standard Approval Policy",
+  "enabled": true,
+  "approvalLevels": [
+    {
+      "name": "ManagerApproval",
+      "required": true
+    },
+    {
+      "name": "ITApproval",
+      "required": true
+    }
+  ],
+  "actions": [
+    "ReviewRequest",
+    "ApproveChange",
+    "RecordAudit"
+  ]
+}

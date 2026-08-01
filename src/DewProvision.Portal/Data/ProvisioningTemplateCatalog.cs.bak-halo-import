@@ -1,0 +1,98 @@
+﻿using DewProvision.Portal.Models;
+
+namespace DewProvision.Portal.Data;
+
+public static class ProvisioningTemplateCatalog
+{
+    public static readonly List<ProvisioningTemplate> Templates =
+    [
+        new()
+        {
+            Name = "Create AD Account",
+            Trigger = "Always",
+            AssignedTeam = "Systems",
+            AutomationType = "Entra / Active Directory",
+            Order = 1
+        },
+
+
+        new()
+        {
+            Name = "Deploy Hardware",
+            Trigger = "HardwareRequired",
+            AssignedTeam = "Service Desk",
+            AutomationType = "Manual",
+            Order = 2
+        },
+
+
+        new()
+        {
+            Name = "Image Hardware",
+            Trigger = "HardwareRequired",
+            AssignedTeam = "Service Desk",
+            AutomationType = "Manual",
+            Order = 3
+        },
+
+
+        new()
+        {
+            Name = "Validate KnowBe4 Account",
+            Trigger = "KnowBe4Required",
+            AssignedTeam = "Security",
+            AutomationType = "Manual",
+            Order = 4
+        },
+
+
+        new()
+        {
+            Name = "Review Administrator Rights Request",
+            Trigger = "AdminRightsRequested",
+            AssignedTeam = "Systems",
+            AutomationType = "Approval",
+            Order = 5
+        },
+
+
+        new()
+        {
+            Name = "Configure Shared Drive Access",
+            Trigger = "SharedDriveRequired",
+            AssignedTeam = "Systems",
+            AutomationType = "Manual",
+            Order = 6
+        },
+
+
+        new()
+        {
+            Name = "Add Halo Team Membership",
+            Trigger = "HaloAgentAccessRequired",
+            AssignedTeam = "Systems",
+            AutomationType = "Manual",
+            Order = 7
+        },
+
+
+        new()
+        {
+            Name = "Add DMS EUC Access",
+            Trigger = "IsDmsEucResource",
+            AssignedTeam = "Systems",
+            AutomationType = "Manual",
+            Order = 8
+        },
+
+
+        new()
+        {
+            Name = "Add DMS NOC Access",
+            Trigger = "IsDmsNocEngineer",
+            AssignedTeam = "Systems",
+            AutomationType = "Manual",
+            Order = 9
+        }
+    ];
+}

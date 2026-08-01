@@ -1,0 +1,17 @@
+﻿namespace DewProvision.Portal.Services;
+
+public sealed class GraphDeviceModel
+{
+    public string Id { get; set; } = string.Empty;
+
+    public string DisplayName { get; set; } = string.Empty;
+
+    public string OperatingSystem { get; set; } = string.Empty;
+
+    public string TrustType { get; set; } = string.Empty;
+
+    public bool IsEnabled { get; set; }
+
+    public DateTimeOffset? ApproximateLastSignInDateTime { get; set; }
+}
+

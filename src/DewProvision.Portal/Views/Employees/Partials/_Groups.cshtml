@@ -1,0 +1,28 @@
+﻿<div class="profile-card glass">
+
+    <div class="profile-card-header">
+        <h3>Groups</h3>
+        <span class="badge">
+            @Model.Groups.Count
+        </span>
+    </div>
+
+    <div class="group-list">
+
+        @if(Model.Groups != null && Model.Groups.Count > 0)
+        {
+            foreach(var group in Model.Groups)
+            {
+                <span class="group-chip">
+                    @group.DisplayName
+                </span>
+            }
+        }
+        else
+        {
+            <p>No groups assigned.</p>
+        }
+
+    </div>
+
+</div>

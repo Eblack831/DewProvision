@@ -1,0 +1,12 @@
+﻿{
+  "apis": [
+    {
+      "name": "MicrosoftGraph",
+      "version": "v1.0"
+    },
+    {
+      "name": "NotificationAPI",
+      "version": "1.0"
+    }
+  ]
+}

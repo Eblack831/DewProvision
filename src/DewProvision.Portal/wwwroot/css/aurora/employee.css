@@ -1,0 +1,44 @@
+﻿.employee-workspace{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.employee-toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    border-radius:16px;
+}
+
+.employee-search{
+    padding:16px;
+    border-radius:16px;
+}
+
+.employee-grid{
+    padding:20px;
+    border-radius:16px;
+    overflow:auto;
+}
+
+.employee-grid table{
+    margin-bottom:0;
+}
+
+.employee-grid th{
+    position:sticky;
+    top:0;
+    background:var(--surface);
+}
+
+.employee-empty{
+    text-align:center;
+    padding:40px;
+}
+
+.toolbar-actions{
+    display:flex;
+    gap:10px;
+}

@@ -1,0 +1,70 @@
+﻿using DewProvision.Portal.Models;
+
+namespace DewProvision.Portal.Data;
+
+public static class SoftwareCatalog
+{
+    public static List<SoftwareApplication> Applications =
+    [
+        new()
+        {
+            Name="AutoCAD",
+            Category="Engineering"
+        },
+
+        new()
+        {
+            Name="AutoCAD LT",
+            Category="Engineering"
+        },
+
+        new()
+        {
+            Name="Microsoft Visio Pro",
+            Category="Microsoft",
+            RequiresLicense=true
+        },
+
+        new()
+        {
+            Name="Microsoft Access",
+            Category="Microsoft"
+        },
+
+        new()
+        {
+            Name="Adobe Acrobat XI Pro",
+            Category="Adobe"
+        },
+
+        new()
+        {
+            Name="Adobe Photoshop",
+            Category="Adobe"
+        },
+
+        new()
+        {
+            Name="Oracle SQL Developer",
+            Category="Database"
+        },
+
+        new()
+        {
+            Name="Attachmate Reflection",
+            Category="Specialized"
+        },
+
+        new()
+        {
+            Name="Assima Simulator",
+            Category="Specialized"
+        },
+
+        new()
+        {
+            Name="Other",
+            Category="Custom"
+        }
+    ];
+}

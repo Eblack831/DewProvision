@@ -1,0 +1,28 @@
+﻿.reporting-workspace{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.reporting-card{
+    padding:24px;
+    border-radius:18px;
+    border:1px solid var(--border);
+    background:var(--surface);
+}
+
+.metric-grid{
+    display:grid;
+    gap:16px;
+}
+
+.metric-value{
+    font-size:2rem;
+    font-weight:600;
+}
+
+.report-panel{
+    padding:18px;
+    border-radius:16px;
+    border:1px solid var(--border);
+}

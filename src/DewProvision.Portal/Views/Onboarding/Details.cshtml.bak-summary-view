@@ -1,0 +1,283 @@
+﻿@model DewProvision.Portal.Models.OnboardingRequest
+
+@{
+    ViewData["Title"] = "Onboarding Request";
+}
+
+
+<div class="container-fluid">
+
+
+<div class="profile-card glass">
+
+<h2>Onboarding Request</h2>
+
+
+<h3>Status</h3>
+
+<p>
+<strong>@Model.Status</strong>
+</p>
+
+
+
+<h3>Employee Information</h3>
+
+<div class="profile-grid">
+
+<div>
+<label>Name</label>
+<strong>
+@Model.FirstName @Model.LastName
+</strong>
+</div>
+
+
+<div>
+<label>Department</label>
+<strong>
+@Model.Department
+</strong>
+</div>
+
+
+<div>
+<label>Job Title</label>
+<strong>
+@Model.JobTitle
+</strong>
+</div>
+
+
+<div>
+<label>Supervisor</label>
+<strong>
+@Model.Supervisor
+</strong>
+</div>
+
+
+<div>
+<label>Start Date</label>
+<strong>
+@Model.StartDate.ToShortDateString()
+</strong>
+</div>
+
+</div>
+
+
+
+<h3>Hardware</h3>
+
+<p>
+<strong>Required:</strong>
+@(Model.HardwareRequired ? "Yes" : "No")
+</p>
+
+
+<p>
+<strong>Device Type:</strong>
+@Model.HardwareType
+</p>
+
+
+
+<h3>Peripherals</h3>
+
+@if(Model.Peripherals.Count == 0)
+{
+    <p>No peripherals selected.</p>
+}
+else
+{
+    <ul>
+    @foreach(var item in Model.Peripherals)
+    {
+        <li>@item</li>
+    }
+    </ul>
+}
+
+
+
+<h3>Software</h3>
+
+@if(Model.RequestedSoftware.Count == 0)
+{
+    <p>No software selected.</p>
+}
+else
+{
+    <p>
+        Requested software count:
+        @Model.RequestedSoftware.Count
+    </p>
+}
+
+
+@if(!string.IsNullOrWhiteSpace(Model.OtherSoftware))
+{
+    <p>
+        <strong>Other Software:</strong>
+        @Model.OtherSoftware
+    </p>
+}
+
+
+
+<h3>Dewpoint Access Requirements</h3>
+
+<ul>
+
+<li>
+Halo Agent Access:
+@(Model.HaloAgentAccessRequired ? "Yes" : "No")
+</li>
+
+
+<li>
+DMS EUC Resource:
+@(Model.IsDmsEucResource ? "Yes" : "No")
+</li>
+
+
+<li>
+DMS NOC Engineer:
+@(Model.IsDmsNocEngineer ? "Yes" : "No")
+</li>
+
+</ul>
+
+
+
+<h3>Access</h3>
+
+<p>
+<strong>Shared Drive:</strong>
+@(Model.SharedDriveRequired ? "Yes" : "No")
+</p>
+
+
+@if(Model.SharedDriveRequired)
+{
+    <p>
+    <strong>Path:</strong>
+    @Model.SharedDrivePath
+    </p>
+}
+
+
+
+<h3>Security</h3>
+
+<ul>
+
+<li>
+KnowBe4:
+@(Model.KnowBe4Required ? "Yes" : "No")
+</li>
+
+
+<li>
+Administrator Rights:
+@(Model.AdminRightsRequested ? "Yes" : "No")
+</li>
+
+</ul>
+
+
+@if(Model.AdminRightsRequested)
+{
+    <p>
+    <strong>Justification:</strong>
+    @Model.AdminRightsJustification
+    </p>
+}
+
+
+
+<h3>Shipping</h3>
+
+<p>
+Need Shipped:
+@(Model.NeedShipped ? "Yes" : "No")
+</p>
+
+
+@if(Model.NeedShipped)
+{
+    <p>
+    @Model.ShippingAddress
+    </p>
+}
+
+
+
+<h3>Comments</h3>
+
+<p>
+@Model.Comments
+</p>
+
+
+
+<h3>Generated Tasks</h3>
+
+
+@if(Model.Tasks.Count == 0)
+{
+    <p>
+    No provisioning tasks generated.
+    </p>
+}
+else
+{
+
+<table class="table">
+
+<thead>
+<tr>
+<th>Task</th>
+<th>Team</th>
+<th>Automation</th>
+<th>Status</th>
+</tr>
+</thead>
+
+
+<tbody>
+
+@foreach(var task in Model.Tasks)
+{
+<tr>
+
+<td>
+@task.TaskName
+</td>
+
+<td>
+@task.AssignedTeam
+</td>
+
+<td>
+@task.AutomationType
+</td>
+
+<td>
+@task.Status
+</td>
+
+</tr>
+}
+
+</tbody>
+
+</table>
+
+}
+
+
+</div>
+
+</div>

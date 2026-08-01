@@ -1,0 +1,4 @@
+﻿html,body{margin:0;height:100%;font-family:Segoe UI,Arial,sans-serif;background:var(--background);color:var(--text);}
+.aurora-shell{display:grid;grid-template-columns:280px 1fr;min-height:100vh;}
+.aurora-workspace{display:flex;flex-direction:column;}
+.aurora-content{padding:24px;}

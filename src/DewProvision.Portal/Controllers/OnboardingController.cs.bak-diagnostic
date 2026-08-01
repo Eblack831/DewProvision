@@ -1,0 +1,65 @@
+﻿using DewProvision.Portal.Models;
+using DewProvision.Portal.Services;
+using Microsoft.AspNetCore.Mvc;
+
+namespace DewProvision.Portal.Controllers;
+
+public sealed class OnboardingController : Controller
+{
+    private readonly OnboardingRequestStore _store;
+
+
+    public OnboardingController(
+        OnboardingRequestStore store)
+    {
+        _store = store;
+    }
+
+
+
+    [HttpGet]
+    public IActionResult Create()
+    {
+        return View(new OnboardingRequest());
+    }
+
+
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Create(OnboardingRequest request)
+    {
+        if(!ModelState.IsValid)
+        {
+            return View(request);
+        }
+
+
+        request.Status = OnboardingStatus.Submitted;
+
+
+        _store.Add(request);
+
+
+        return RedirectToAction(
+            nameof(Details),
+            new { id = request.Id });
+    }
+
+
+
+    [HttpGet]
+    public IActionResult Details(Guid id)
+    {
+        var request = _store.Get(id);
+
+
+        if(request is null)
+        {
+            return NotFound();
+        }
+
+
+        return View(request);
+    }
+}

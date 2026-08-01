@@ -1,0 +1,24 @@
+﻿<div class="profile-card glass">
+
+    <h3>Organization</h3>
+
+    <div class="profile-grid">
+
+        <div>
+            <label>Job Title</label>
+            <strong>@Model.JobTitle</strong>
+        </div>
+
+        <div>
+            <label>Office</label>
+            <strong>@Model.OfficeLocation</strong>
+        </div>
+
+        <div>
+            <label>Manager</label>
+            <strong>@Model.ManagerName</strong>
+        </div>
+
+    </div>
+
+</div>

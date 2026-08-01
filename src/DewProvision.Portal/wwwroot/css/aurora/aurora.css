@@ -1,0 +1,8 @@
+﻿.brand-logo{width:42px;height:42px;border-radius:10px;background:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:bold;}
+.tab-pane {
+    display:none;
+}
+
+.tab-pane.active {
+    display:block;
+}

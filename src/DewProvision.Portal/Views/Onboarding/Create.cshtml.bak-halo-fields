@@ -1,0 +1,151 @@
+﻿@model DewProvision.Portal.Models.OnboardingRequest
+
+@{
+    ViewData["Title"] = "Create Onboarding Request";
+}
+
+
+<div class="container-fluid">
+
+<div class="profile-card glass">
+
+<h2>New Employee Onboarding Request</h2>
+
+
+<form asp-controller="Onboarding" asp-action="Create" method="post">
+
+@Html.AntiForgeryToken()
+
+
+<h3>Employee Information</h3>
+
+<div class="profile-grid">
+
+<div>
+<label>First Name</label>
+<input asp-for="FirstName" />
+</div>
+
+
+<div>
+<label>Last Name</label>
+<input asp-for="LastName" />
+</div>
+
+
+<div>
+<label>Department</label>
+<input asp-for="Department" />
+</div>
+
+
+<div>
+<label>Job Title</label>
+<input asp-for="JobTitle" />
+</div>
+
+
+<div>
+<label>Supervisor</label>
+<input asp-for="Supervisor" />
+</div>
+
+
+<div>
+<label>Start Date</label>
+<input asp-for="StartDate" type="date" />
+</div>
+
+</div>
+
+
+
+<h3>Hardware</h3>
+
+
+<label>
+<input asp-for="HardwareRequired" />
+Hardware Required
+</label>
+
+
+<div>
+<label>Hardware Type</label>
+
+<select asp-for="HardwareType">
+
+<option value="">Select</option>
+<option value="Laptop">Laptop</option>
+<option value="Desktop">Desktop</option>
+
+</select>
+
+</div>
+
+
+
+<h3>Software</h3>
+
+
+<label>
+Selected software will be added from the catalog.
+</label>
+
+
+
+<h3>Access</h3>
+
+<label>
+<input asp-for="SharedDriveRequired" />
+Shared Drive Required
+</label>
+
+
+<div>
+<label>Shared Drive Path</label>
+<input asp-for="SharedDrivePath" />
+</div>
+
+
+
+<h3>Security</h3>
+
+
+<label>
+<input asp-for="KnowBe4Required" />
+Enroll in KnowBe4
+</label>
+
+
+<label>
+<input asp-for="AdminRightsRequested" />
+Administrator Rights Requested
+</label>
+
+
+<div>
+<label>Administrator Justification</label>
+<textarea asp-for="AdminRightsJustification"></textarea>
+</div>
+
+
+
+<h3>Comments</h3>
+
+<textarea asp-for="Comments"></textarea>
+
+
+
+<br />
+
+<button class="btn btn-primary">
+Submit Request
+</button>
+
+
+</form>
+
+</div>
+
+</div>
+

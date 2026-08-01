@@ -1,0 +1,10 @@
+﻿{
+  "name": "AccessRequest",
+  "workflow": [
+    "SubmitRequest",
+    "ApprovalRequired",
+    "ApplyAccess",
+    "NotifyUser"
+  ],
+  "enabled": true
+}

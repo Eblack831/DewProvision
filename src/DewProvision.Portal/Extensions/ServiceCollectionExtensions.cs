@@ -1,7 +1,7 @@
+﻿using DewProvision.Portal.Data;
+using DewProvision.Portal.Services;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Identity.Web;
 
 namespace DewProvision.Portal.Extensions;
@@ -13,7 +13,17 @@ public static class ServiceCollectionExtensions
         IConfiguration configuration)
     {
         services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-            .AddMicrosoftIdentityWebApp(configuration.GetSection("AzureAd"));
+            .AddMicrosoftIdentityWebApp(configuration.GetSection("AzureAd"))
+            .EnableTokenAcquisitionToCallDownstreamApi()
+            .AddMicrosoftGraph(configuration.GetSection("Graph"))
+            .AddInMemoryTokenCaches();
+
+        services.AddScoped<IGraphUserService, GraphUserService>();
+        services.AddScoped<IGraphGroupService, GraphGroupService>();
+services.AddScoped<IGraphLicenseService, GraphLicenseService>();
+        services.AddScoped<IGraphDeviceService, GraphDeviceService>();
+
+        services.AddSingleton<OrganizationStore>();
 
         services.AddAuthorization(options =>
         {
@@ -27,3 +37,5 @@ public static class ServiceCollectionExtensions
         return services;
     }
 }
+
+

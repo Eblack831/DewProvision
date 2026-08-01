@@ -1,0 +1,14 @@
+﻿{
+  "name": "DepartmentRule",
+  "trigger": "UserCreated",
+  "conditions": [
+    {
+      "field": "Department",
+      "operator": "equals"
+    }
+  ],
+  "actions": [
+    "ApplyTemplate",
+    "AssignResources"
+  ]
+}

@@ -1,0 +1,138 @@
+﻿using Microsoft.Graph;
+
+namespace DewProvision.Portal.Services;
+
+public sealed class GraphDeviceService : IGraphDeviceService
+{
+    private readonly GraphServiceClient _graphClient;
+
+
+    public GraphDeviceService(GraphServiceClient graphClient)
+    {
+        _graphClient = graphClient;
+    }
+
+
+    public async Task<IReadOnlyList<GraphDeviceModel>> GetDevicesAsync()
+    {
+        var results = new List<GraphDeviceModel>();
+
+        var response =
+            await _graphClient.DeviceManagement.ManagedDevices.GetAsync();
+
+
+        if(response?.Value == null)
+            return results;
+
+
+        foreach(var device in response.Value)
+        {
+            results.Add(new GraphDeviceModel
+            {
+                Id = device.Id ?? "",
+
+                DisplayName = device.DeviceName ?? "Unknown",
+
+                OperatingSystem = device.OperatingSystem ?? "Unknown",
+
+                OSVersion = device.OsVersion ?? "Unknown",
+
+                Manufacturer = device.Manufacturer ?? "Unknown",
+
+                Model = device.Model ?? "Unknown",
+
+                SerialNumber = device.SerialNumber ?? "Unknown",
+
+                ComplianceState =
+                    device.ComplianceState?.ToString()
+                    ?? "Unknown",
+
+                EnrollmentType =
+                    device.DeviceEnrollmentType?.ToString()
+                    ?? "Unknown",
+
+                LastCheckIn =
+                    device.LastSyncDateTime,
+
+            });
+        }
+
+
+        return results
+            .OrderBy(x => x.DisplayName)
+            .ToList();
+    }
+    public async Task<IReadOnlyList<GraphDeviceModel>> GetUserDevicesAsync(string userId)
+{
+    var results = new List<GraphDeviceModel>();
+
+    Microsoft.Graph.Models.ManagedDeviceCollectionResponse? response = null;
+
+try
+{
+    response =
+        await _graphClient.Users[userId]
+            .ManagedDevices
+            .GetAsync();
+}
+catch(Exception ex)
+{
+    throw new Exception(
+        "Graph ManagedDevices failed: " + ex.Message,
+        ex);
+}
+
+
+    if (response?.Value == null)
+        return results;
+
+
+    foreach (var device in response.Value)
+    {
+        results.Add(new GraphDeviceModel
+        {
+            Id = device.Id ?? string.Empty,
+
+            DisplayName =
+                device.DeviceName ?? "Unknown",
+
+            OperatingSystem =
+                device.OperatingSystem ?? "Unknown",
+
+            OSVersion =
+                device.OsVersion ?? "Unknown",
+
+            Manufacturer =
+                device.Manufacturer ?? "Unknown",
+
+            Model =
+                device.Model ?? "Unknown",
+
+            SerialNumber =
+                device.SerialNumber ?? "Unknown",
+
+            ComplianceState =
+                device.ComplianceState?.ToString()
+                ?? "Unknown",
+
+            EnrollmentType =
+                device.DeviceEnrollmentType?.ToString()
+                ?? "Unknown",
+
+            LastCheckIn =
+                device.LastSyncDateTime
+        });
+    }
+
+
+    return results
+        .OrderBy(x => x.DisplayName)
+        .ToList();
+}
+}
+
+
+
+
+
+

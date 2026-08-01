@@ -1,0 +1,103 @@
+﻿@model DewProvision.Portal.Services.EmployeeDetailsViewModel
+
+
+<div class="card glass">
+
+<div class="card-header">
+    <h4>
+        Assigned Devices
+    </h4>
+</div>
+
+
+<div class="card-body">
+
+
+<table class="table">
+
+<thead>
+
+<tr>
+<th>Device</th>
+<th>Operating System</th>
+<th>Model</th>
+<th>Manufacturer</th>
+<th>Serial</th>
+<th>Enrollment</th>
+<th>Compliance</th>
+<th>Last Check-In</th>
+</tr>
+
+</thead>
+
+
+<tbody>
+
+@if(Model.Devices.Count == 0)
+{
+<tr>
+<td colspan="8">
+    No assigned devices found.
+</td>
+</tr>
+}
+
+@foreach(var device in Model.Devices)
+{
+
+<tr>
+
+<td>
+<strong>@device.DisplayName</strong>
+</td>
+
+
+<td>
+@device.OperatingSystem
+<br />
+<small>@device.OSVersion</small>
+</td>
+
+
+<td>
+@device.Model
+</td>
+
+
+<td>
+@device.Manufacturer
+</td>
+
+
+<td>
+@device.SerialNumber
+</td>
+
+
+<td>
+@device.EnrollmentType
+</td>
+
+
+<td>
+@device.ComplianceState
+</td>
+
+
+<td>
+@device.LastCheckIn
+</td>
+
+
+</tr>
+
+}
+
+</tbody>
+
+</table>
+
+
+</div>
+
+</div>

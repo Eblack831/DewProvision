@@ -1,0 +1,12 @@
+namespace DewProvision.Portal.Services;
+
+public sealed class GraphLicenseModel
+{
+    public string SkuId { get; set; } = string.Empty;
+
+    public string SkuPartNumber { get; set; } = string.Empty;
+
+    public string DisplayName { get; set; } = string.Empty;
+
+    public IReadOnlyList<string> ServicePlans { get; set; } = [];
+}

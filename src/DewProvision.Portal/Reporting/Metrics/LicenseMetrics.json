@@ -1,0 +1,8 @@
+﻿{
+  "name": "LicenseUtilization",
+  "metrics": [
+    "AssignedLicenses",
+    "AvailableLicenses",
+    "UsagePercentage"
+  ]
+}

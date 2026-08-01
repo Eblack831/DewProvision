@@ -1,0 +1,10 @@
+﻿{
+  "name": "AdministrativeChangeAudit",
+  "trigger": "ConfigurationChange",
+  "events": [
+    "UserChange",
+    "PermissionChange",
+    "ResourceChange"
+  ],
+  "enabled": true
+}

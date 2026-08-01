@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>@ViewData["Title"] - DewProvision</title>
+
+<link rel="stylesheet" href="~/css/variables.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/base.css" asp-append-version="true" />
+
+<link rel="stylesheet" href="~/css/aurora/variables.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/aurora/layout.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/aurora/navigation.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/aurora/cards.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/aurora/buttons.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/aurora/forms.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/aurora/tables.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/aurora/glass.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/aurora/aurora.css" asp-append-version="true" />
+</head>
+<body>
+
+<div class="aurora-shell">
+    <partial name="_Sidebar" />
+    <div class="aurora-workspace">
+        <partial name="_Topbar" />
+        <main class="aurora-content">
+            @RenderBody()
+        </main>
+    </div>
+</div>
+
+<script src="~/js/app.js" asp-append-version="true"></script>
+<script src="~/js/aurora.js" asp-append-version="true"></script>
+<script src="~/js/sidebar.js" asp-append-version="true"></script>
+<script src="~/js/theme.js" asp-append-version="true"></script>
+
+@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

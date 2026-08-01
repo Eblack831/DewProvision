@@ -1,0 +1,62 @@
+﻿@model IReadOnlyList<DewProvision.Portal.Services.GraphDeviceModel>
+
+@{
+    ViewData["Title"] = "Devices";
+}
+
+
+<h2>Device Inventory</h2>
+
+
+<div class="card glass">
+
+<table class="table">
+
+<thead>
+
+<tr>
+<th>Name</th>
+<th>OS</th>
+<th>Version</th>
+<th>Manufacturer</th>
+<th>Model</th>
+<th>Serial</th>
+<th>Compliance</th>
+<th>Last Check In</th>
+</tr>
+
+</thead>
+
+
+<tbody>
+
+@foreach(var device in Model)
+{
+
+<tr>
+
+<td>@device.DisplayName</td>
+
+<td>@device.OperatingSystem</td>
+
+<td>@device.OSVersion</td>
+
+<td>@device.Manufacturer</td>
+
+<td>@device.Model</td>
+
+<td>@device.SerialNumber</td>
+
+<td>@device.ComplianceState</td>
+
+<td>@device.LastCheckIn</td>
+
+</tr>
+
+}
+
+</tbody>
+
+</table>
+
+</div>

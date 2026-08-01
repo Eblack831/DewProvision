@@ -1,0 +1,391 @@
+﻿@model DewProvision.Portal.Models.OnboardingRequest
+
+@{
+    ViewData["Title"] = "Create Onboarding Request";
+}
+
+
+<div class="container-fluid">
+
+
+<form asp-controller="Onboarding"
+      asp-action="Create"
+      method="post">
+
+
+@Html.AntiForgeryToken()
+
+
+
+<div class="profile-card glass">
+
+<h2>New Employee Onboarding Request</h2>
+
+<p class="text-muted">
+Complete all applicable sections. Conditional requirements will generate provisioning tasks automatically.
+</p>
+
+
+</div>
+
+
+
+
+<div class="profile-card glass">
+
+<h3>Employee Information</h3>
+
+
+<div class="profile-grid">
+
+
+<div>
+<label>First Name *</label>
+<input asp-for="FirstName" />
+</div>
+
+
+<div>
+<label>Last Name *</label>
+<input asp-for="LastName" />
+</div>
+
+
+<div>
+<label>Department *</label>
+<input asp-for="Department" />
+</div>
+
+
+<div>
+<label>Job Title *</label>
+<input asp-for="JobTitle" />
+</div>
+
+
+<div>
+<label>Supervisor *</label>
+<input asp-for="Supervisor" />
+</div>
+
+
+<div>
+<label>Start Date *</label>
+<input asp-for="StartDate" type="date" />
+</div>
+
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="profile-card glass">
+
+<h3>Hardware Requirements</h3>
+
+
+<div>
+
+<label>
+<input asp-for="HardwareRequired" />
+ Hardware Required
+</label>
+
+</div>
+
+
+<div>
+
+<label>Hardware Type</label>
+
+<select asp-for="HardwareType">
+
+<option value="">
+Select Device Type
+</option>
+
+<option value="Laptop">
+Laptop
+</option>
+
+<option value="Desktop">
+Desktop
+</option>
+
+</select>
+
+</div>
+
+
+
+<div>
+
+<label>Peripheral Requirements</label>
+
+<p class="text-muted">
+Select required accessories.
+</p>
+
+
+<label>
+<input type="checkbox"
+       name="Peripherals"
+       value="Docking Station" />
+Docking Station
+</label>
+
+
+<label>
+<input type="checkbox"
+       name="Peripherals"
+       value="Monitor" />
+Monitor
+</label>
+
+
+<label>
+<input type="checkbox"
+       name="Peripherals"
+       value="Standard Headset" />
+Standard Headset
+</label>
+
+
+<label>
+<input type="checkbox"
+       name="Peripherals"
+       value="Webcam" />
+Webcam
+</label>
+
+
+<label>
+<input type="checkbox"
+       name="Peripherals"
+       value="Wireless Mouse" />
+Wireless Mouse
+</label>
+
+
+<label>
+<input type="checkbox"
+       name="Peripherals"
+       value="Laptop Cable Lock" />
+Laptop Cable Lock
+</label>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="profile-card glass">
+
+<h3>Software Requirements</h3>
+
+
+<label>
+Software Applications
+</label>
+
+
+<select asp-for="RequestedSoftware"
+        multiple
+        size="10">
+
+@foreach(var app in ViewBag.SoftwareApplications)
+{
+    <option value="@app.Id">
+        @app.Category - @app.Name
+    </option>
+}
+
+</select>
+
+
+<p class="text-muted">
+Hold CTRL to select multiple applications.
+</p>
+
+
+<label>
+Other Software Requirements
+</label>
+
+<textarea asp-for="OtherSoftware"></textarea>
+
+
+<label>
+Software Notes
+</label>
+
+<textarea asp-for="SoftwareNotes"></textarea>
+
+
+</div>
+
+
+
+
+
+<div class="profile-card glass">
+
+<h3>Dewpoint Access Requirements</h3>
+
+
+<label>
+<input asp-for="HaloAgentAccessRequired" />
+Halo Agent Access Required
+</label>
+
+
+<br />
+
+
+<label>
+<input asp-for="IsDmsEucResource" />
+Is this person a DMS EUC Resource?
+</label>
+
+
+<br />
+
+
+<label>
+<input asp-for="IsDmsNocEngineer" />
+Is this person a DMS NOC Engineer?
+</label>
+
+
+</div>
+
+
+
+
+
+<div class="profile-card glass">
+
+<h3>Shared Drive Access</h3>
+
+
+<label>
+<input asp-for="SharedDriveRequired" />
+Shared Drive Required
+</label>
+
+
+<label>
+Shared Drive Access Type
+</label>
+
+<input asp-for="AccessType" />
+
+
+<label>
+Shared Drive Path
+</label>
+
+<input asp-for="SharedDrivePath" />
+
+
+</div>
+
+
+
+
+
+<div class="profile-card glass">
+
+<h3>Security Requirements</h3>
+
+
+<label>
+<input asp-for="KnowBe4Required" />
+Enroll User in KnowBe4
+</label>
+
+
+<br />
+
+
+<label>
+<input asp-for="AdminRightsRequested" />
+Administrator Rights Required
+</label>
+
+
+<label>
+Administrator Rights Justification
+</label>
+
+<textarea asp-for="AdminRightsJustification"></textarea>
+
+
+</div>
+
+
+
+
+
+<div class="profile-card glass">
+
+<h3>Shipping Information</h3>
+
+
+<label>
+<input asp-for="NeedShipped" />
+Hardware Needs Shipping
+</label>
+
+
+<label>
+Shipping Address
+</label>
+
+<textarea asp-for="ShippingAddress"></textarea>
+
+
+</div>
+
+
+
+
+
+<div class="profile-card glass">
+
+<h3>Additional Comments</h3>
+
+
+<textarea asp-for="Comments"></textarea>
+
+
+</div>
+
+
+
+
+<div class="profile-card glass">
+
+<button class="btn btn-primary">
+Submit Onboarding Request
+</button>
+
+
+</div>
+
+
+
+</form>
+
+
+</div>
+

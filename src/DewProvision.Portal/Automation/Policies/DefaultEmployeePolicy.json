@@ -1,0 +1,15 @@
+﻿{
+  "name": "Default Employee Policy",
+  "enabled": true,
+  "conditions": [
+    {
+      "field": "Department",
+      "operator": "equals",
+      "value": "Example"
+    }
+  ],
+  "actions": [
+    "AssignGroups",
+    "AssignLicenses"
+  ]
+}

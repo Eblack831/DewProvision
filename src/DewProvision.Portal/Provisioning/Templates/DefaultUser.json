@@ -1,0 +1,12 @@
+﻿{
+  "name": "Default User",
+  "description": "Standard employee provisioning template",
+  "groups": [],
+  "licenses": [],
+  "tasks": [
+    "CreateIdentity",
+    "AssignGroups",
+    "AssignLicenses",
+    "RecordHistory"
+  ]
+}

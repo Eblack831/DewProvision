@@ -1,0 +1,14 @@
+﻿namespace DewProvision.Portal.Models;
+
+public sealed class SoftwareApplication
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+
+    public string Name { get; set; } = string.Empty;
+
+    public string Category { get; set; } = string.Empty;
+
+    public bool RequiresLicense { get; set; }
+
+    public bool IsActive { get; set; } = true;
+}

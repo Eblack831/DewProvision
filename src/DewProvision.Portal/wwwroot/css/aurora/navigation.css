@@ -1,0 +1,4 @@
+﻿.aurora-sidebar{background:#111b2d;padding:20px;border-right:1px solid var(--border);}
+.aurora-nav a{display:block;padding:12px;color:#fff;text-decoration:none;border-radius:10px;}
+.aurora-nav a:hover{background:rgba(255,255,255,.08);}
+.aurora-topbar{display:flex;justify-content:space-between;align-items:center;margin:16px;padding:16px;}

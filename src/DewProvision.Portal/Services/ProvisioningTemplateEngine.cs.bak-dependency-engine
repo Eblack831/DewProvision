@@ -1,0 +1,76 @@
+﻿using DewProvision.Portal.Data;
+using DewProvision.Portal.Models;
+
+namespace DewProvision.Portal.Services;
+
+public sealed class ProvisioningTemplateEngine
+{
+    public void GenerateTasks(OnboardingRequest request)
+    {
+        request.Tasks.Clear();
+
+        request.Status = OnboardingStatus.Evaluating;
+
+
+        foreach(var template in ProvisioningTemplateCatalog.Templates
+            .OrderBy(x => x.Order))
+        {
+            if(Matches(template.Trigger, request))
+            {
+                request.Tasks.Add(
+                    new ProvisioningTask
+                    {
+                        OnboardingRequestId = request.Id,
+
+                        TaskName = template.Name,
+
+                        AssignedTeam = template.AssignedTeam,
+
+                        AutomationType = template.AutomationType,
+
+                        Status = "Pending"
+                    });
+            }
+        }
+
+
+        request.Status = OnboardingStatus.Provisioning;
+    }
+
+
+
+    private static bool Matches(
+        string trigger,
+        OnboardingRequest request)
+    {
+        return trigger switch
+        {
+            "Always" =>
+                true,
+
+            "HardwareRequired" =>
+                request.HardwareRequired,
+
+            "KnowBe4Required" =>
+                request.KnowBe4Required,
+
+            "AdminRightsRequested" =>
+                request.AdminRightsRequested,
+
+            "SharedDriveRequired" =>
+                request.SharedDriveRequired,
+
+            "HaloAgentAccessRequired" =>
+                request.HaloAgentAccessRequired,
+
+            "IsDmsEucResource" =>
+                request.IsDmsEucResource,
+
+            "IsDmsNocEngineer" =>
+                request.IsDmsNocEngineer,
+
+            _ =>
+                false
+        };
+    }
+}

@@ -1,0 +1,38 @@
+﻿.group-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.group-chip{
+    padding:8px 14px;
+    border-radius:20px;
+    background:var(--glass);
+    border:1px solid var(--border);
+    cursor:pointer;
+    transition:.2s ease;
+}
+
+.group-chip:hover{
+    transform:translateY(-2px);
+}
+
+.license-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.license-card{
+    padding:16px;
+    border-radius:14px;
+    background:var(--surface);
+    border:1px solid var(--border);
+}
+
+.profile-card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:16px;
+}

@@ -1,0 +1,11 @@
+﻿{
+  "name": "ApprovalNotification",
+  "type": "Email",
+  "events": [
+    "ApprovalRequested",
+    "ApprovalCompleted",
+    "ApprovalRejected"
+  ],
+  "subject": "Approval Workflow Update",
+  "enabled": true
+}

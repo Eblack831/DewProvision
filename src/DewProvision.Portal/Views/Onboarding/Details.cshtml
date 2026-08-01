@@ -1,0 +1,394 @@
+﻿@model DewProvision.Portal.Models.OnboardingRequest
+
+@{
+    ViewData["Title"] = "Onboarding Request";
+}
+
+
+<div class="container-fluid">
+
+
+<div class="profile-card glass">
+
+<h2>
+Onboarding Request
+</h2>
+
+
+<p>
+<strong>Status:</strong>
+@Model.Status
+</p>
+
+
+<p>
+<strong>Created:</strong>
+@Model.CreatedDate
+</p>
+
+</div>
+
+
+
+
+<div class="profile-card glass">
+
+<h3>Employee Information</h3>
+
+<div class="profile-grid">
+
+
+<div>
+<label>Name</label>
+<strong>
+@Model.FirstName @Model.LastName
+</strong>
+</div>
+
+
+<div>
+<label>Department</label>
+<strong>
+@Model.Department
+</strong>
+</div>
+
+
+<div>
+<label>Job Title</label>
+<strong>
+@Model.JobTitle
+</strong>
+</div>
+
+
+<div>
+<label>Supervisor</label>
+<strong>
+@Model.Supervisor
+</strong>
+</div>
+
+
+<div>
+<label>Start Date</label>
+<strong>
+@Model.StartDate.ToShortDateString()
+</strong>
+</div>
+
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="profile-card glass">
+
+<h3>Hardware Request</h3>
+
+
+<p>
+<strong>Hardware Required:</strong>
+@(Model.HardwareRequired ? "Yes" : "No")
+</p>
+
+
+<p>
+<strong>Device Type:</strong>
+@Model.HardwareType
+</p>
+
+
+<h4>Peripherals</h4>
+
+
+@if(Model.Peripherals.Count == 0)
+{
+<p>No peripherals selected.</p>
+}
+else
+{
+<ul>
+@foreach(var item in Model.Peripherals)
+{
+<li>@item</li>
+}
+</ul>
+}
+
+</div>
+
+
+
+
+
+<div class="profile-card glass">
+
+<h3>Software Requirements</h3>
+
+
+@if(Model.RequestedSoftware.Count == 0)
+{
+<p>No software selected.</p>
+}
+else
+{
+<p>
+Applications Requested:
+@Model.RequestedSoftware.Count
+</p>
+}
+
+
+@if(!string.IsNullOrWhiteSpace(Model.OtherSoftware))
+{
+<p>
+<strong>Other Software:</strong>
+@Model.OtherSoftware
+</p>
+}
+
+
+@if(!string.IsNullOrWhiteSpace(Model.SoftwareNotes))
+{
+<p>
+<strong>Notes:</strong>
+@Model.SoftwareNotes
+</p>
+}
+
+</div>
+
+
+
+
+
+<div class="profile-card glass">
+
+<h3>Dewpoint Access</h3>
+
+
+<ul>
+
+<li>
+Halo Agent Access:
+@(Model.HaloAgentAccessRequired ? "Yes" : "No")
+</li>
+
+
+<li>
+DMS EUC Resource:
+@(Model.IsDmsEucResource ? "Yes" : "No")
+</li>
+
+
+<li>
+DMS NOC Engineer:
+@(Model.IsDmsNocEngineer ? "Yes" : "No")
+</li>
+
+</ul>
+
+</div>
+
+
+
+
+
+<div class="profile-card glass">
+
+<h3>Shared Drive Access</h3>
+
+
+<p>
+<strong>Required:</strong>
+@(Model.SharedDriveRequired ? "Yes" : "No")
+</p>
+
+
+@if(Model.SharedDriveRequired)
+{
+<p>
+<strong>Path:</strong>
+@Model.SharedDrivePath
+</p>
+
+
+<p>
+<strong>Access Type:</strong>
+@Model.AccessType
+</p>
+}
+
+
+</div>
+
+
+
+
+
+<div class="profile-card glass">
+
+<h3>Security</h3>
+
+
+<ul>
+
+<li>
+KnowBe4:
+@(Model.KnowBe4Required ? "Yes" : "No")
+</li>
+
+
+<li>
+Administrator Rights:
+@(Model.AdminRightsRequested ? "Yes" : "No")
+</li>
+
+
+</ul>
+
+
+@if(Model.AdminRightsRequested)
+{
+<p>
+<strong>Justification:</strong>
+@Model.AdminRightsJustification
+</p>
+}
+
+</div>
+
+
+
+
+
+<div class="profile-card glass">
+
+<h3>Shipping</h3>
+
+
+<p>
+Need Shipped:
+@(Model.NeedShipped ? "Yes" : "No")
+</p>
+
+
+@if(Model.NeedShipped)
+{
+<p>
+@Model.ShippingAddress
+</p>
+}
+
+</div>
+
+
+
+
+
+<div class="profile-card glass">
+
+<h3>Comments</h3>
+
+<p>
+@Model.Comments
+</p>
+
+</div>
+
+
+
+
+
+<div class="profile-card glass">
+
+<h3>Generated Provisioning Tasks</h3>
+
+
+@if(Model.Tasks.Count == 0)
+{
+<p>
+No tasks generated.
+</p>
+}
+else
+{
+
+<table class="table">
+
+<thead>
+
+<tr>
+
+<th>
+Task
+</th>
+
+<th>
+Team
+</th>
+
+<th>
+Automation
+</th>
+
+<th>
+Dependency
+</th>
+
+<th>
+Status
+</th>
+
+</tr>
+
+</thead>
+
+
+<tbody>
+
+@foreach(var task in Model.Tasks)
+{
+
+<tr>
+
+<td>
+@task.TaskName
+</td>
+
+<td>
+@task.AssignedTeam
+</td>
+
+<td>
+@task.AutomationType
+</td>
+
+<td>
+@task.Dependency
+</td>
+
+<td>
+@task.Status
+</td>
+
+</tr>
+
+}
+
+</tbody>
+
+</table>
+
+}
+
+
+</div>
+
+
+</div>

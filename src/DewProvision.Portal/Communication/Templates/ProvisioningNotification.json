@@ -1,0 +1,11 @@
+﻿{
+  "name": "ProvisioningNotification",
+  "type": "Email",
+  "events": [
+    "ProvisioningStarted",
+    "ProvisioningCompleted",
+    "ProvisioningFailed"
+  ],
+  "subject": "Provisioning Status Update",
+  "enabled": true
+}

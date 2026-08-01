@@ -1,0 +1,8 @@
+﻿{
+  "name": "DeviceComplianceMetrics",
+  "metrics": [
+    "ManagedDevices",
+    "CompliantDevices",
+    "NonCompliantDevices"
+  ]
+}

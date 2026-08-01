@@ -1,0 +1,22 @@
+﻿{
+  "name": "NewHireWorkflow",
+  "version": "1.0",
+  "steps": [
+    {
+      "name": "IdentityValidation",
+      "order": 1
+    },
+    {
+      "name": "GroupAssignment",
+      "order": 2
+    },
+    {
+      "name": "LicenseAssignment",
+      "order": 3
+    },
+    {
+      "name": "HistoryRecord",
+      "order": 4
+    }
+  ]
+}

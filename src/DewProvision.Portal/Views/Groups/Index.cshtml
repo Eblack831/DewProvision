@@ -1,0 +1,33 @@
+﻿@model IReadOnlyList<DewProvision.Portal.Services.GraphGroupModel>
+
+@{
+    ViewData["Title"] = "Groups";
+}
+
+<div class="groups-workspace">
+<h2>Groups</h2>
+
+<div class="card glass">
+<table class="table">
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Email</th>
+</tr>
+</thead>
+
+<tbody>
+@foreach(var group in Model)
+{
+<tr>
+<td>@group.DisplayName</td>
+<td>@group.GroupType</td>
+<td>@group.Mail</td>
+</tr>
+}
+</tbody>
+
+</table>
+</div>
+</div>

@@ -1,0 +1,44 @@
+﻿@model IReadOnlyList<DewProvision.Portal.Services.GraphLicenseModel>
+
+@{
+    ViewData["Title"] = "Licenses";
+}
+
+<h2>License Inventory</h2>
+
+<div class="card glass">
+
+<table class="table">
+
+<thead>
+<tr>
+<th>License</th>
+<th>SKU</th>
+<th>Total</th>
+<th>Assigned</th>
+<th>Available</th>
+<th>Utilization</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+@foreach(var license in Model)
+{
+<tr>
+<td>@license.DisplayName</td>
+<td>@license.SkuPartNumber</td>
+<td>@license.TotalUnits</td>
+<td>@license.AssignedUnits</td>
+<td>@license.AvailableUnits</td>
+<td>@license.UtilizationPercentage%</td>
+<td>@license.Status</td>
+</tr>
+}
+
+</tbody>
+
+</table>
+
+</div>

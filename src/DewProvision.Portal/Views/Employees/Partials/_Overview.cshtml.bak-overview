@@ -1,0 +1,31 @@
+﻿<div class="profile-card glass">
+
+    <h3>Identity Overview</h3>
+
+    <div class="profile-grid">
+
+        <div>
+            <label>Name</label>
+            <strong>@Model.User.DisplayName</strong>
+        </div>
+
+        <div>
+            <label>Email</label>
+            <strong>@Model.User.Email</strong>
+        </div>
+
+        <div>
+            <label>Username</label>
+            <strong>@Model.User.UserPrincipalName</strong>
+        </div>
+
+        <div>
+            <label>Department</label>
+            <strong>@Model.User.Department</strong>
+        </div>
+
+    </div>
+
+</div>
+
+
